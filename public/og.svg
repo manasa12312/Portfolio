@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0" r="0.85">
+      <stop offset="0" stop-color="#e4e4e7" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e4e4e7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
+    </pattern>
+    <style>
+      .h{font-family:'Space Grotesk','Segoe UI',Inter,system-ui,sans-serif;font-weight:700}
+      .b{font-family:'Segoe UI',Inter,system-ui,sans-serif;font-weight:400}
+      .m{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:500}
+    </style>
+  </defs>
+
+  <rect width="1200" height="630" fill="#07080a"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="430" fill="url(#glow)"/>
+
+  <!-- badge -->
+  <rect x="72" y="66" width="46" height="46" rx="12" fill="#e4e4e7"/>
+  <text class="h" x="95" y="97" text-anchor="middle" font-size="20" fill="#0a0a0a">MJ</text>
+  <text class="m" x="134" y="86" font-size="14" letter-spacing="3" fill="#8d93a0">MANASA JANAKIRAMAN</text>
+  <text class="m" x="134" y="106" font-size="12" letter-spacing="2" fill="#5f6674">PORTFOLIO · 2026</text>
+
+  <!-- headline -->
+  <text class="h" x="72" y="272" font-size="92" letter-spacing="-4" fill="#eef0f2">Full-Stack</text>
+  <text class="h" x="72" y="366" font-size="92" letter-spacing="-4" fill="#e4e4e7">Developer</text>
+
+  <text class="b" x="72" y="424" font-size="23" fill="#8d93a0">Building scalable, user-friendly web applications</text>
+  <text class="b" x="72" y="456" font-size="23" fill="#8d93a0">and automating the workflows behind them.</text>
+
+  <!-- rule -->
+  <rect x="72" y="508" width="1056" height="1" fill="#ffffff" fill-opacity="0.1"/>
+
+  <!-- focus row -->
+  <text class="m" x="72" y="552" font-size="14" letter-spacing="2" fill="#8d93a0">REACT  ·  JAVASCRIPT  ·  SPRING BOOT  ·  POSTGRESQL  ·  PYTHON  ·  UIPATH</text>
+</svg>

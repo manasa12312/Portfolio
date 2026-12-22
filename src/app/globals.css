@@ -1,0 +1,418 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ *
+ * Theme tokens
+ * ------------------------------------------------------------------ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-serif: var(--font-instrument-serif);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+
+  --color-silver-100: var(--silver-100);
+  --color-silver-200: var(--silver-200);
+  --color-silver-300: var(--silver-300);
+  --color-silver-400: var(--silver-400);
+  --color-silver-500: var(--silver-500);
+  --color-silver-600: var(--silver-600);
+  --color-silver-700: var(--silver-700);
+
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-hairline: var(--hairline);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --animate-marquee-x: marquee-x 42s linear infinite;
+  --animate-marquee-x-rev: marquee-x-rev 48s linear infinite;
+
+  @keyframes marquee-x {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes marquee-x-rev {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Palette — black and silver. Contrast is the accent; no hue.
+ * ------------------------------------------------------------------ */
+:root,
+.dark {
+  color-scheme: dark;
+
+  --brand: #c2c2c8;
+  --brand-foreground: #0a0a0a;
+
+  --silver-100: #ffffff;
+  --silver-200: #e4e4e7;
+  --silver-300: #c2c2c8;
+  --silver-400: #9a9aa2;
+  --silver-500: #71717a;
+  --silver-600: #4b4b52;
+  --silver-700: #2e2e33;
+
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+
+  --surface: #101011;
+  --surface-2: #171719;
+  --hairline: rgba(255, 255, 255, 0.11);
+
+  --card: #101011;
+  --card-foreground: #fafafa;
+  --popover: #101011;
+  --popover-foreground: #fafafa;
+
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0a;
+
+  --secondary: #1c1c1f;
+  --secondary-foreground: #fafafa;
+
+  --muted: #17171a;
+  --muted-foreground: #8e8e96;
+
+  --accent: #1c1c1f;
+  --accent-foreground: #fafafa;
+
+  --destructive: #e5645c;
+
+  --border: rgba(255, 255, 255, 0.11);
+  --input: rgba(255, 255, 255, 0.16);
+  --ring: rgba(255, 255, 255, 0.5);
+
+  --radius: 0.5rem;
+
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --shell: 84rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+    font-synthesis-weight: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-heading), var(--font-sans), sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2e2e33;
+    border: 3px solid var(--background);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #45454d;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Utilities
+ * ------------------------------------------------------------------ */
+@utility shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Blueprint hairline grid */
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/**
+ * Static 1-bit pixel field.
+ *
+ * Two dot grids at slightly different pitches interfere to break up the
+ * regularity, and the mask supplies the falloff. This replaced a WebGL
+ * dither shader: visually equivalent for a decorative panel, but it costs
+ * nothing to run.
+ */
+@utility pixel-field {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.62) 0.9px, transparent 1.1px),
+    radial-gradient(rgba(255, 255, 255, 0.34) 0.9px, transparent 1.1px),
+    radial-gradient(rgba(255, 255, 255, 0.18) 0.8px, transparent 1px);
+  background-size:
+    6px 6px,
+    7px 7px,
+    11px 11px;
+  background-position:
+    0 0,
+    3px 2px,
+    1px 4px;
+  mask-image: radial-gradient(
+    ellipse 56% 50% at 50% 48%,
+    #000 6%,
+    rgba(0, 0, 0, 0.55) 42%,
+    transparent 74%
+  );
+}
+
+@utility text-balance-tight {
+  text-wrap: balance;
+}
+
+/* Brushed-silver display type. Only safe where the text is a direct child. */
+@utility text-silver {
+  background-image: linear-gradient(
+    180deg,
+    var(--silver-100) 0%,
+    var(--silver-200) 44%,
+    var(--silver-400) 82%,
+    var(--silver-300) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@layer components {
+  /* ---------------------------------------------------------------- *
+   * Scroll reveal — one CSS transition per element, flipped by a
+   * single shared IntersectionObserver. No scroll listeners.
+   * ---------------------------------------------------------------- */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Heading variant: characters rise in sequence, delays set inline. */
+  .reveal-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0);
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--char-delay, 0ms);
+  }
+  .is-visible .reveal-char {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Blueprint frame with corner register ticks */
+  .blueprint {
+    position: relative;
+    border: 1px solid var(--hairline);
+  }
+  .blueprint::before,
+  .blueprint::after {
+    content: "";
+    position: absolute;
+    inset: -3.5px;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--silver-500), var(--silver-500)),
+      linear-gradient(var(--silver-500), var(--silver-500));
+    background-repeat: no-repeat;
+    background-size:
+      7px 1px,
+      7px 1px;
+  }
+  .blueprint::before {
+    background-position:
+      0 0,
+      100% 0;
+  }
+  .blueprint::after {
+    background-position:
+      0 100%,
+      100% 100%;
+  }
+
+  .register-mark {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    flex: none;
+  }
+  .register-mark::before,
+  .register-mark::after {
+    content: "";
+    position: absolute;
+    background: var(--silver-500);
+  }
+  .register-mark::before {
+    left: 50%;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    transform: translateX(-50%);
+  }
+  .register-mark::after {
+    top: 50%;
+    left: 0;
+    height: 1px;
+    width: 100%;
+    transform: translateY(-50%);
+  }
+
+  .rule {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--hairline) 12%,
+      var(--hairline) 88%,
+      transparent
+    );
+  }
+
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Pure-CSS marquee. Track holds the list twice; translate -50% loops. */
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+/* The "Open" label replaces the pointer while it is over a project card. */
+html[data-open-cursor],
+html[data-open-cursor] * {
+  cursor: none !important;
+}
+
+/* The header steps aside while the project dialog is open. */
+html[data-modal="open"] .site-header {
+  opacity: 0;
+  visibility: hidden;
+}
+

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="140" viewBox="0 0 1400 140">
+  <rect width="1400" height="140" fill="#0b0b0e"/>
+  <rect x="0" y="0" width="1400" height="3" fill="#ffffff" fill-opacity="0.06"/>
+  <rect x="0" y="137" width="1400" height="3" fill="#ffffff" fill-opacity="0.06"/>
+  <g transform="translate(700 70)">
+    <rect x="-36" y="-36" width="72" height="72" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="4"/>
+    <text x="0" y="14" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="800" text-anchor="middle" fill="#ffffff" letter-spacing="1">MJ</text>
+  </g>
+</svg>
